@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechWheels – Staff Portal</title>
+<!-- Professional Inter Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Phosphor Icons -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #4f46e5;      /* Indigo 600 */
+  --primary-hover: #4338ca;/* Indigo 700 */
+  --bg-color: #f9fafb;     /* Gray 50 */
+  --surface: #ffffff;
+  --text-main: #111827;    /* Gray 900 */
+  --text-muted: #6b7280;   /* Gray 500 */
+  --border: #e5e7eb;       /* Gray 200 */
+  --sidebar-bg: #0f172a;   /* Slate 900 */
+}
+
+body {
+  background: var(--bg-color);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Left panel – Institutional/Corporate look */
+.left {
+  flex: 1;
+  background: var(--sidebar-bg);
+  background-image: radial-gradient(#1e293b 1px, transparent 1px);
+  background-size: 24px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 60px;
+  color: #fff;
+  border-right: 1px solid #1e293b;
+}
+
+.brand-logo {
+  display: flex; align-items: center; gap: 12px;
+}
+.brand-icon {
+  width: 40px; height: 40px;
+  background: var(--primary);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+.brand-name {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+.brand-sub { color: #94a3b8; font-size: 13px; margin-top: 2px; }
+
+.hero-text h1 {
+  font-weight: 700;
+  font-size: clamp(36px, 4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+.hero-text p { 
+  color: #94a3b8; 
+  margin-top: 20px; 
+  font-size: 16px; 
+  line-height: 1.6; 
+  max-width: 400px; 
+}
+
+.stats-row {
+  display: flex; gap: 40px;
+}
+.stat { border-left: 2px solid #334155; padding-left: 16px; }
+.stat-num { font-size: 24px; font-weight: 700; color: #f8fafc; }
+.stat-label { color: #94a3b8; font-size: 13px; margin-top: 4px; font-weight: 500; }
+
+/* Right panel – Clean Form */
+.right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  padding: 48px;
+}
+
+.form-box {
+  width: 100%;
+  max-width: 380px;
+}
+
+.form-box h2 {
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+.form-box p { color: var(--text-muted); margin-top: 8px; font-size: 14px; }
+
+.form-group { margin-top: 24px; }
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--text-main);
+  transition: all 0.2s;
+  outline: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+.form-group input:focus { 
+  border-color: var(--primary); 
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.hint-row {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background: var(--bg-color);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  border: 1px solid var(--border);
+}
+.hint-row strong { color: var(--text-main); }
+
+.btn-login {
+  margin-top: 24px;
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-login:hover { background: var(--primary-hover); }
+
+.error-msg {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 500;
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .left { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="left">
+  <div class="brand">
+    <div class="brand-logo">
+      <div class="brand-icon"><i class="ph ph-steering-wheel"></i></div>
+      <div>
+        <div class="brand-name">TechWheels</div>
+        <div class="brand-sub">Mobility Management</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-text">
+    <h1>CUNY Campus<br>Fleet Portal.</h1>
+    <p>Securely manage vehicle reservations, track maintenance logs, and oversee user activity across all university hubs.</p>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">Active Hubs</div></div>
+    <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Vehicles Managed</div></div>
+  </div>
+</div>
+
+<div class="right">
+  <div class="form-box">
+    <h2>Welcome back</h2>
+    <p>Please enter your credentials to access the portal.</p>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="username" placeholder="Enter your admin/staff ID" autocomplete="username">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <div class="hint-row">
+      <strong>Admin Access:</strong> admin / admin123<br>
+      <strong>Staff Access:</strong> staff / staff123
+    </div>
+    <button class="btn-login" onclick="doLogin()">Sign in to Dashboard</button>
+    <div class="error-msg" id="err"><i class="ph-fill ph-warning-circle"></i> Invalid credentials provided.</div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+async function doLogin() {
+  const u = document.getElementById('username').value.trim();
+  const p = document.getElementById('password').value;
+  const err = document.getElementById('err');
+  err.style.display = 'none';
+  const res = await fetch('/login', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({username: u, password: p})
+  });
+  if (res.ok) { window.location.href = '/'; }
+  else { err.style.display = 'flex'; }
+}
+</script>
+</body>
+</html>
